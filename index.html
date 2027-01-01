@@ -1,6 +1,623 @@
-新年的第一份期待，是我们的婚礼日程 ♡
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f0e6" />
+  <title>我们的婚礼邀请函</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+  <style>
+    :root {
+      --paper: #f6f0e6;
+      --paper-deep: #ede3d5;
+      --card: #fffdf8;
+      --ink: #2c251f;
+      --muted: #776b60;
+      --line: rgba(74, 55, 39, 0.18);
+      --cinnabar: #983b32;
+      --pine: #2f4b42;
+      --gold: #a87d43;
+      --shadow: 0 24px 70px rgba(65, 45, 28, 0.14);
+      --serif: "中黑体", "ZhongHei", "STHeiti", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+      --sans: "中黑体", "ZhongHei", "STHeiti", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    }
 
-🇨🇳 河南林州喜宴｜2027.01.23—01.25
-🇰🇷 韩国正式婚礼｜2027.02.14
+    * {
+      box-sizing: border-box;
+    }
 
-请选择对应邀请函，期待与你们相见。
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 500;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(152, 59, 50, 0.10), transparent 30rem),
+        radial-gradient(circle at 88% 18%, rgba(47, 75, 66, 0.12), transparent 32rem),
+        linear-gradient(180deg, var(--paper) 0%, #f1e8dc 100%);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 18px;
+      pointer-events: none;
+      border: 1px solid rgba(120, 91, 62, 0.22);
+      border-radius: 4px;
+    }
+
+    .page {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 76px 0 64px;
+    }
+
+    .masthead {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 7vw, 68px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 17px);
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 28px auto 0;
+      color: var(--gold);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      width: min(110px, 22vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line));
+    }
+
+    .ornament::after {
+      background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    .ornament svg {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+    }
+
+    .choose-title {
+      margin: 0 0 20px;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .invite-card {
+      position: relative;
+      display: flex;
+      min-height: 330px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 34px 32px 30px;
+      color: inherit;
+      text-decoration: none;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .invite-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--accent);
+    }
+
+    .invite-card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      box-shadow: 0 30px 80px rgba(65, 45, 28, 0.2);
+    }
+
+    .invite-card:focus-visible,
+    .back-link:focus-visible,
+    .primary-link:focus-visible {
+      outline: 3px solid rgba(168, 125, 67, 0.42);
+      outline-offset: 4px;
+    }
+
+    .card-kicker {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(27px, 4vw, 36px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+
+    .card-korean {
+      margin: 8px 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .card-meta {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 28px;
+      padding: 0;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .meta-row dt {
+      color: var(--muted);
+    }
+
+    .meta-row dd {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .card-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .arrow {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      border-radius: 50%;
+      transition: transform 220ms ease, background 220ms ease;
+    }
+
+    .invite-card:hover .arrow {
+      transform: translateX(4px);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    .arrow svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .detail {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(34px, 6vw, 58px);
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail::before {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 4px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .detail-kicker {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .detail h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-korean-title {
+      margin: 10px 0 32px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0;
+      margin: 0 0 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-item dt {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .info-item dd {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .message {
+      margin: 0 0 34px;
+      padding: 22px 24px;
+      color: #5e5146;
+      background: rgba(168, 125, 67, 0.09);
+      border: 1px solid rgba(168, 125, 67, 0.2);
+      border-radius: 14px;
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .back-link,
+    .primary-link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .back-link {
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: transparent;
+    }
+
+    .primary-link {
+      color: #fffaf2;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .footer-note {
+      margin: 34px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .view[hidden] {
+      display: none;
+    }
+
+    .view:not([hidden]) {
+      animation: reveal 420ms ease both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      body::before {
+        inset: 10px;
+      }
+
+      .page {
+        width: min(100% - 28px, 920px);
+        padding: 54px 0 44px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .invite-card {
+        min-height: 0;
+        padding: 30px 26px 26px;
+      }
+
+      .detail {
+        padding: 34px 24px;
+      }
+
+      .info-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .meta-row {
+        grid-template-columns: 52px 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      body::before,
+      .actions,
+      .footer-note {
+        display: none;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .detail,
+      .invite-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="eyebrow">Wedding Invitation</p>
+      <h1>我们的婚礼</h1>
+      <p class="subtitle">新年的第一份期待，是我们的婚礼日程。诚邀您见证两份重要的相聚。</p>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 20c-4.2-2.7-7-5.4-7-8.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 3.4C19 14.6 16.2 17.3 12 20Z"></path>
+        </svg>
+      </div>
+    </header>
+
+    <!-- ===== 首页：选择中国场或韩国场 ===== -->
+    <section id="view-home" class="view" aria-labelledby="choose-title">
+      <h2 id="choose-title" class="choose-title">请选择对应邀请函</h2>
+      <div class="cards">
+        <a class="invite-card" href="#china" style="--accent: var(--cinnabar);">
+          <p class="card-kicker">China · Linzhou</p>
+          <h3 class="card-title">中国河南林州喜宴</h3>
+          <p class="card-korean">중국 허난 린저우 결혼식</p>
+          <dl class="card-meta">
+            <div class="meta-row">
+              <dt>日期</dt>
+              <dd>2027.01.23 — 01.25</dd>
+            </div>
+            <div class="meta-row">
+              <dt>地点</dt>
+              <dd>河南林州</dd>
+            </div>
+          </dl>
+          <div class="card-action">
+            <span>查看邀请函</span>
+            <span class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <a class="invite-card" href="#korea" style="--accent: var(--pine);">
+          <p class="card-kicker">Korea · Wedding</p>
+          <h3 class="card-title">韩国正式婚礼</h3>
+          <p class="card-korean">한국 정식 결혼식</p>
+          <dl class="card-meta">
+            <div class="meta-row">
+              <dt>日期</dt>
+              <dd>2027.02.14</dd>
+            </div>
+            <div class="meta-row">
+              <dt>地点</dt>
+              <dd>韩国</dd>
+            </div>
+          </dl>
+          <div class="card-action">
+            <span>查看邀请函</span>
+            <span class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 中国场详情 ===== -->
+    <section id="view-china" class="view" hidden aria-labelledby="china-title" style="--accent: var(--cinnabar);">
+      <article class="detail">
+        <p class="detail-kicker">China Wedding Banquet</p>
+        <h2 id="china-title">中国河南林州喜宴</h2>
+        <p class="detail-korean-title">중국 허난 린저우 결혼식</p>
+
+        <dl class="info-list">
+          <div class="info-item">
+            <dt>日期</dt>
+            <dd>2027年1月23日 — 1月25日</dd>
+          </div>
+          <div class="info-item">
+            <dt>地点</dt>
+            <dd>河南林州</dd>
+          </div>
+        </dl>
+
+        <p class="message">
+          我们将在故乡的冬日里，与至亲好友共享这份喜悦。<br />
+          期待与您相见，共同留下温暖的回忆。
+        </p>
+
+        <div class="actions">
+          <a class="back-link" href="#home">返回选择场次</a>
+          <a class="primary-link" href="#korea">查看韩国婚礼</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== 韩国场详情 ===== -->
+    <section id="view-korea" class="view" hidden aria-labelledby="korea-title" style="--accent: var(--pine);">
+      <article class="detail">
+        <p class="detail-kicker">Korea Wedding Ceremony</p>
+        <h2 id="korea-title">韩国正式婚礼</h2>
+        <p class="detail-korean-title">한국 정식 결혼식</p>
+
+        <dl class="info-list">
+          <div class="info-item">
+            <dt>日期</dt>
+            <dd>2027年2月14日</dd>
+          </div>
+          <div class="info-item">
+            <dt>地点</dt>
+            <dd>韩国</dd>
+          </div>
+        </dl>
+
+        <p class="message">
+          从遥远的相遇，到并肩走向未来。<br />
+          诚邀您见证我们在韩国举行的正式婚礼。
+        </p>
+
+        <div class="actions">
+          <a class="back-link" href="#home">返回选择场次</a>
+          <a class="primary-link" href="#china">查看中国喜宴</a>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">期待与您相见 · WE LOOK FORWARD TO SEEING YOU</p>
+  </main>
+
+  <script>
+    (function () {
+      var routes = ["home", "china", "korea"];
+
+      function getRoute() {
+        var route = window.location.hash.replace("#", "");
+        return routes.indexOf(route) === -1 ? "home" : route;
+      }
+
+      function renderRoute() {
+        var activeRoute = getRoute();
+        var views = document.querySelectorAll(".view");
+
+        for (var i = 0; i < views.length; i += 1) {
+          var view = views[i];
+          var isActive = view.id === "view-" + activeRoute;
+          view.hidden = !isActive;
+        }
+
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+
+      window.addEventListener("hashchange", renderRoute);
+      window.addEventListener("DOMContentLoaded", renderRoute);
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
