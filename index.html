@@ -9,7 +9,6 @@
   <style>
     :root {
       --paper: #f6f0e6;
-      --paper-deep: #ede3d5;
       --card: #fffdf8;
       --ink: #2c251f;
       --muted: #776b60;
@@ -18,29 +17,24 @@
       --pine: #2f4b42;
       --gold: #a87d43;
       --shadow: 0 24px 70px rgba(65, 45, 28, 0.14);
-      --serif: "中黑体", "ZhongHei", "STHeiti", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
-      --sans: "中黑体", "ZhongHei", "STHeiti", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+      --font: "中黑体", "ZhongHei", "STHeiti", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html {
-      min-height: 100%;
-    }
-
     body {
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      font-family: var(--sans);
+      font-family: var(--font);
       font-weight: 500;
+      line-height: 1.75;
       background:
         radial-gradient(circle at 12% 8%, rgba(152, 59, 50, 0.10), transparent 30rem),
         radial-gradient(circle at 88% 18%, rgba(47, 75, 66, 0.12), transparent 32rem),
         linear-gradient(180deg, var(--paper) 0%, #f1e8dc 100%);
-      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -68,16 +62,15 @@
       margin: 0 0 14px;
       color: var(--gold);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.34em;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
-      font-family: var(--serif);
       font-size: clamp(38px, 7vw, 68px);
-      font-weight: 500;
+      font-weight: 700;
       line-height: 1.15;
       letter-spacing: 0.08em;
     }
@@ -119,9 +112,8 @@
     .choose-title {
       margin: 0 0 20px;
       text-align: center;
-      font-family: var(--serif);
       font-size: 20px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.16em;
     }
 
@@ -134,17 +126,22 @@
     .invite-card {
       position: relative;
       display: flex;
-      min-height: 330px;
+      min-height: 340px;
       flex-direction: column;
       overflow: hidden;
       padding: 34px 32px 30px;
       color: inherit;
       text-decoration: none;
-      background: rgba(255, 253, 248, 0.92);
+      background: rgba(255, 253, 248, 0.94);
       border: 1px solid var(--line);
       border-radius: 18px;
       box-shadow: var(--shadow);
       transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+      animation: reveal 420ms ease both;
+    }
+
+    .invite-card:nth-child(2) {
+      animation-delay: 80ms;
     }
 
     .invite-card::before {
@@ -161,9 +158,7 @@
       box-shadow: 0 30px 80px rgba(65, 45, 28, 0.2);
     }
 
-    .invite-card:focus-visible,
-    .back-link:focus-visible,
-    .primary-link:focus-visible {
+    .invite-card:focus-visible {
       outline: 3px solid rgba(168, 125, 67, 0.42);
       outline-offset: 4px;
     }
@@ -179,9 +174,8 @@
 
     .card-title {
       margin: 0;
-      font-family: var(--serif);
       font-size: clamp(27px, 4vw, 36px);
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.25;
       letter-spacing: 0.04em;
     }
@@ -214,7 +208,7 @@
 
     .meta-row dd {
       margin: 0;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .card-action {
@@ -251,134 +245,12 @@
       height: 15px;
     }
 
-    .detail {
-      width: min(760px, 100%);
-      margin: 0 auto;
-      padding: clamp(34px, 6vw, 58px);
-      background: rgba(255, 253, 248, 0.94);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .detail::before {
-      content: "";
-      display: block;
-      width: 72px;
-      height: 4px;
-      margin-bottom: 28px;
-      border-radius: 999px;
-      background: var(--accent);
-    }
-
-    .detail-kicker {
-      margin: 0 0 12px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-    }
-
-    .detail h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(34px, 6vw, 52px);
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: 0.05em;
-    }
-
-    .detail-korean-title {
-      margin: 10px 0 32px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .info-list {
-      display: grid;
-      gap: 0;
-      margin: 0 0 30px;
-      border-top: 1px solid var(--line);
-    }
-
-    .info-item {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 18px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .info-item dt {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .info-item dd {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 500;
-    }
-
-    .message {
-      margin: 0 0 34px;
-      padding: 22px 24px;
-      color: #5e5146;
-      background: rgba(168, 125, 67, 0.09);
-      border: 1px solid rgba(168, 125, 67, 0.2);
-      border-radius: 14px;
-      font-family: var(--serif);
-      font-size: 18px;
-      line-height: 1.9;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .back-link,
-    .primary-link {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      padding: 0 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .back-link {
-      color: var(--ink);
-      border: 1px solid var(--line);
-      background: transparent;
-    }
-
-    .primary-link {
-      color: #fffaf2;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-    }
-
     .footer-note {
       margin: 34px 0 0;
       text-align: center;
       color: var(--muted);
       font-size: 13px;
       letter-spacing: 0.08em;
-    }
-
-    .view[hidden] {
-      display: none;
-    }
-
-    .view:not([hidden]) {
-      animation: reveal 420ms ease both;
     }
 
     @keyframes reveal {
@@ -411,19 +283,6 @@
         min-height: 0;
         padding: 30px 26px 26px;
       }
-
-      .detail {
-        padding: 34px 24px;
-      }
-
-      .info-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .meta-row {
-        grid-template-columns: 52px 1fr;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -436,28 +295,6 @@
         animation-iteration-count: 1 !important;
       }
     }
-
-    @media print {
-      body {
-        background: #fff;
-      }
-
-      body::before,
-      .actions,
-      .footer-note {
-        display: none;
-      }
-
-      .page {
-        width: 100%;
-        padding: 0;
-      }
-
-      .detail,
-      .invite-card {
-        box-shadow: none;
-      }
-    }
   </style>
 </head>
 <body>
@@ -465,7 +302,7 @@
     <header class="masthead">
       <p class="eyebrow">Wedding Invitation</p>
       <h1>我们的婚礼</h1>
-      <p class="subtitle">新年的第一份期待，是我们的婚礼日程。诚邀您见证两份重要的相聚。</p>
+      <p class="subtitle">新年的第一份期待，是我们的婚礼日程。请选择对应的电子请柬。</p>
       <div class="ornament" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
           <path d="M12 20c-4.2-2.7-7-5.4-7-8.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 3.4C19 14.6 16.2 17.3 12 20Z"></path>
@@ -473,11 +310,17 @@
       </div>
     </header>
 
-    <!-- ===== 首页：选择中国场或韩国场 ===== -->
-    <section id="view-home" class="view" aria-labelledby="choose-title">
+    <section aria-labelledby="choose-title">
       <h2 id="choose-title" class="choose-title">请选择对应邀请函</h2>
       <div class="cards">
-        <a class="invite-card" href="#china" style="--accent: var(--cinnabar);">
+        <a
+          class="invite-card"
+          href="https://letterb.deardeer.kr/642cc2027759"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="--accent: var(--cinnabar);"
+          aria-label="打开中国河南林州喜宴电子请柬，在新窗口打开"
+        >
           <p class="card-kicker">China · Linzhou</p>
           <h3 class="card-title">中国河南林州喜宴</h3>
           <p class="card-korean">중국 허난 린저우 결혼식</p>
@@ -492,17 +335,24 @@
             </div>
           </dl>
           <div class="card-action">
-            <span>查看邀请函</span>
+            <span>打开电子请柬</span>
             <span class="arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
+                <path d="M7 17 17 7"></path>
+                <path d="M8 7h9v9"></path>
               </svg>
             </span>
           </div>
         </a>
 
-        <a class="invite-card" href="#korea" style="--accent: var(--pine);">
+        <a
+          class="invite-card"
+          href="https://letterb.deardeer.kr/d018abb17885"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="--accent: var(--pine);"
+          aria-label="打开韩国正式婚礼电子请柬，在新窗口打开"
+        >
           <p class="card-kicker">Korea · Wedding</p>
           <h3 class="card-title">韩国正式婚礼</h3>
           <p class="card-korean">한국 정식 결혼식</p>
@@ -517,11 +367,11 @@
             </div>
           </dl>
           <div class="card-action">
-            <span>查看邀请函</span>
+            <span>打开电子请柬</span>
             <span class="arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
+                <path d="M7 17 17 7"></path>
+                <path d="M8 7h9v9"></path>
               </svg>
             </span>
           </div>
@@ -529,95 +379,7 @@
       </div>
     </section>
 
-    <!-- ===== 中国场详情 ===== -->
-    <section id="view-china" class="view" hidden aria-labelledby="china-title" style="--accent: var(--cinnabar);">
-      <article class="detail">
-        <p class="detail-kicker">China Wedding Banquet</p>
-        <h2 id="china-title">中国河南林州喜宴</h2>
-        <p class="detail-korean-title">중국 허난 린저우 결혼식</p>
-
-        <dl class="info-list">
-          <div class="info-item">
-            <dt>日期</dt>
-            <dd>2027年1月23日 — 1月25日</dd>
-          </div>
-          <div class="info-item">
-            <dt>地点</dt>
-            <dd>河南林州</dd>
-          </div>
-        </dl>
-
-        <p class="message">
-          我们将在故乡的冬日里，与至亲好友共享这份喜悦。<br />
-          期待与您相见，共同留下温暖的回忆。
-        </p>
-
-        <div class="actions">
-          <a class="back-link" href="#home">返回选择场次</a>
-          <a class="primary-link" href="#korea">查看韩国婚礼</a>
-        </div>
-      </article>
-    </section>
-
-    <!-- ===== 韩国场详情 ===== -->
-    <section id="view-korea" class="view" hidden aria-labelledby="korea-title" style="--accent: var(--pine);">
-      <article class="detail">
-        <p class="detail-kicker">Korea Wedding Ceremony</p>
-        <h2 id="korea-title">韩国正式婚礼</h2>
-        <p class="detail-korean-title">한국 정식 결혼식</p>
-
-        <dl class="info-list">
-          <div class="info-item">
-            <dt>日期</dt>
-            <dd>2027年2月14日</dd>
-          </div>
-          <div class="info-item">
-            <dt>地点</dt>
-            <dd>韩国</dd>
-          </div>
-        </dl>
-
-        <p class="message">
-          从遥远的相遇，到并肩走向未来。<br />
-          诚邀您见证我们在韩国举行的正式婚礼。
-        </p>
-
-        <div class="actions">
-          <a class="back-link" href="#home">返回选择场次</a>
-          <a class="primary-link" href="#china">查看中国喜宴</a>
-        </div>
-      </article>
-    </section>
-
     <p class="footer-note">期待与您相见 · WE LOOK FORWARD TO SEEING YOU</p>
   </main>
-
-  <script>
-    (function () {
-      var routes = ["home", "china", "korea"];
-
-      function getRoute() {
-        var route = window.location.hash.replace("#", "");
-        return routes.indexOf(route) === -1 ? "home" : route;
-      }
-
-      function renderRoute() {
-        var activeRoute = getRoute();
-        var views = document.querySelectorAll(".view");
-
-        for (var i = 0; i < views.length; i += 1) {
-          var view = views[i];
-          var isActive = view.id === "view-" + activeRoute;
-          view.hidden = !isActive;
-        }
-
-        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      }
-
-      window.addEventListener("hashchange", renderRoute);
-      window.addEventListener("DOMContentLoaded", renderRoute);
-      renderRoute();
-    })();
-  </script>
 </body>
 </html>
